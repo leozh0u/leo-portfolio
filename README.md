@@ -10,7 +10,7 @@ of Boring Notch.
 Work cards keep each role's own contributions apart: Kasheww at KEWW (invitation-only
 beta on mock events, built with AI coding tools under Leo's direction and review),
 Westchase internal tools (a supervised video pilot and a pgvector email-retrieval
-prototype), merged Hudl and PFF clients with an open RiceApps importer, and a working
+prototype), merged Hudl and PFF clients and a merged RiceApps importer, and a working
 OpenRouter routing integration with an open pull request and no routing-quality results yet.
 
 https://leozhou.fyi/

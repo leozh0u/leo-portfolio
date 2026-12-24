@@ -39,7 +39,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
       await ask("Tell me about your routing research", /haven't measured/);
       await ask("What are you interested in?", /workflow automation and applied AI/);
       await ask("Tell me about RiceApps", /Hudl IQ.*merged/);
-      await ask("Tell me about RiceApps", /importer is still an open pull request/);
+      await ask("Tell me about RiceApps", /importer merged on 21 November/);
       await ask("What is BlunderNet?", /chess training site/);
       assert.doesNotMatch(await last().innerText(), /200 users|no other site/);
       await ask("What have you done with pgvector?", /prototype/);

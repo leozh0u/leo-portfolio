@@ -31,7 +31,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
           assert.match(text, /AI coding tools/);
           assert.match(text, /264 synthetic events/);
           assert.match(text, /Hudl IQ.*merged/);
-          assert.match(text, /importer is still open/);
+          assert.match(text, /importer is merged too/);
           assert.doesNotMatch(text, /still in review/);
           assert.match(text, /OpenRouter/);
           assert.match(text, /haven't measured routing quality/);

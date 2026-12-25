@@ -1,649 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leo Zhou · CS @ Rice</title>
-  <meta name="description" content="Leo Zhou, CS at Rice University. Full-stack engineering, workflow automation and applied AI, with a chess site and a few Mac apps.">
-  <link rel="canonical" href="https://leozhou.fyi/">
-  <meta name="theme-color" content="#ffe9b3">
-
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://leozhou.fyi/">
-  <meta property="og:site_name" content="Leo Zhou">
-  <meta property="og:title" content="Leo Zhou · CS @ Rice">
-  <meta property="og:description" content="Full-stack engineering, workflow automation and applied AI, with a chess site and a few Mac apps.">
-  <meta property="og:image" content="https://leozhou.fyi/photos/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Leo Zhou, Computer Science at Rice University">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&family=Press+Start+2P&family=Lilita+One&family=Shojumaru&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2026-11-18a">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🤺</text></svg>">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leo Zhou</title>
+<meta name="description" content="Leo Zhou, Computer Science at Rice University. Founding Engineer at KEWW.">
+<link rel="canonical" href="https://leozhou.fyi/"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M9 31.5q0-4 7-4t7 4z' fill='%23a34a2c'/><circle cx='16' cy='14' r='10.5' fill='%231d7280'/><path d='M9 9q4-5 9-4l-1 4-4 2 1 4-3 5-3-4zM19 13l6-2 1 4-4 5-3-3z' fill='%23a9c65a'/><circle cx='16' cy='14' r='12' fill='none' stroke='%23e0b040' stroke-width='3'/></svg>">
+<meta property="og:url" content="https://leozhou.fyi/"><meta property="og:image" content="https://leozhou.fyi/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Leo Zhou. A country road in New Zealand with a globe on a stand."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Leo Zhou"><meta property="og:type" content="website"><meta property="og:description" content="Computer Science at Rice University. Founding Engineer at KEWW.">
+<link rel="preload" href="./fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;src:url(./fonts/outfit-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#fffdf6;--red:#d8372a;--deep:#0f2f3a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:linear-gradient(#3f8aa6,#a9c6c6 40%,#c9c2b4 47%,#7f9a4a 49%,#3d6a2a) fixed;color:var(--ink);font-family:Outfit,"Avenir Next",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+canvas{display:block}
+#world,#ball{position:fixed;inset:0;width:100%;height:100%;transition:opacity .5s}body:not(.ready) #world,body:not(.ready) #ball{opacity:0}body:not(.ready) #open{display:none}
+#look{position:fixed;inset:0;touch-action:none;cursor:grab;outline:none}
+#look.on{cursor:pointer}#look.held{cursor:grabbing}
+body.keys #look:focus-visible{box-shadow:inset 0 0 0 3px var(--ink)}
+#dusk{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;background:linear-gradient(96deg,rgba(8,34,44,.78) 0%,rgba(8,34,44,.5) 38%,rgba(8,34,44,.12) 72%,rgba(8,34,44,.3) 100%)}
+.told #dusk{opacity:1}
+#ball{pointer-events:none}
+#shade{position:fixed;left:0;right:0;bottom:0;height:24%;pointer-events:none;background:linear-gradient(to top,rgba(6,32,30,.62),rgba(6,32,30,.22) 45%,rgba(6,32,30,0))}
+header{position:fixed;left:0;right:0;top:0;display:flex;align-items:baseline;gap:30px;padding:30px 44px 60px;pointer-events:none;background:linear-gradient(to bottom,rgba(10,50,72,.5),rgba(10,50,72,.28) 50%,rgba(10,50,72,0));font-size:19px;text-shadow:0 1px 14px rgba(20,60,80,.35)}
+header *{pointer-events:auto}
+header strong{font-weight:600;font-size:25px;margin-right:6px;letter-spacing:.005em}
+header a{color:inherit;text-decoration:none;padding:12px 0;margin:-8px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .25s}
+header a:hover{background-size:100% 2px}header a:focus-visible{outline-offset:-4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:7px}
+header a:active,#all a:active,#all button:active,#hush:active,#see:active,#back:active{opacity:.65}#stops a:active::before,#stops a:hover:active::before{transform:scale(.8)}#marks button:active{color:#ffc9bf}
+#foot{position:fixed;z-index:1;left:44px;bottom:36px;height:30px;pointer-events:none;display:flex;align-items:center;gap:34px}
+#compass{width:236px;height:40px;filter:drop-shadow(0 1px 5px rgba(10,40,40,.5))}
+#stops{margin-left:-16px;display:flex;align-items:center;list-style:none;padding:0;pointer-events:auto;filter:drop-shadow(0 1px 5px rgba(10,40,40,.5))}
+#stops li{position:relative;width:46px;height:30px}
+#stops li+li::before{content:"";position:absolute;right:calc(50% + 12px);top:14px;width:22px;height:3px;background:var(--ink)}
+#stops a{position:absolute;inset:-7px -2px;color:inherit;text-decoration:none;font-size:17px;font-weight:600}
+#stops a::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px;border:2px solid var(--ink);border-radius:50%;transition:transform .2s}
+#stops a:hover::before{transform:scale(1.35)}
+#stops a.been::before{background:var(--ink)}
+#stops a[aria-current]::before{background:var(--red);width:17px;height:17px;margin:-8.5px}
+#stops span{position:absolute;left:50%;bottom:39px;transform:translate(-50%,4px);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+#stops a:hover span,#stops a:focus-visible span,#stops a[aria-current] span{opacity:1;transform:translate(-50%,0)}
+#stops a:focus-visible{outline-offset:-2px}#stops li:first-child span{left:19px;transform:translateY(4px)}#stops li:first-child a:is(:hover,:focus-visible,[aria-current]) span{transform:none}
+#stops:hover a[aria-current]:not(:hover) span{opacity:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+#open{position:fixed;border-radius:50%}
+#pad{position:fixed;border-radius:50%;touch-action:none;cursor:grab;outline:none;display:none}
+#pad.held{cursor:grabbing}
+#pad:focus-visible{box-shadow:0 0 0 3px var(--ink)}
+.big #pad{display:block}.big #open{display:none}
+.act{position:fixed;transform:translate(-50%,12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1),background .2s,visibility .25s;
+ min-width:148px;height:52px;padding:0 30px 2px;border-radius:7px;background:var(--red);font-size:22px;font-weight:600;box-shadow:0 10px 24px -8px rgba(5,25,30,.6)}
+.act:hover{background:#ea4a38}
+.act:active{transform:translate(-50%,2px)!important}
+.big.pinned:not(.sent) #guess{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#told{position:fixed;left:72px;bottom:128px;max-width:600px;pointer-events:none;opacity:0;visibility:hidden}
+.sent #told{visibility:visible;opacity:1}
+#km{font-size:38px;font-weight:300;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .4s}
+.sent #km{opacity:1}
+#told h2{font-size:clamp(56px,(var(--ring,55vw) - 100px)/4.9,156px);line-height:.95;font-weight:600;letter-spacing:-.025em;margin:4px 0 18px -6px}
+#told p{font-size:25px;line-height:1.35;text-wrap:balance;max-width:calc(var(--ring,55vw) - 90px)}
+#told h2,#told p{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+#told p{transition-delay:.12s}
+.told #told h2,.told #told p{opacity:1;transform:none}
+@media (max-width:640px){
+ header{padding:20px 20px;gap:16px;font-size:16px}header strong{font-size:20px}
+ #foot{left:20px;bottom:26px;flex-direction:column-reverse;align-items:flex-start;gap:16px}
+ #compass{width:170px}
+ #told{left:22px;right:22px;bottom:auto;top:78px}#km{font-size:26px}#told h2{font-size:min(74px,17.6vw);margin:0 0 8px -3px}#told p{font-size:19px;max-width:none}
+ .big #foot{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+#void,#cover,#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#void{background:radial-gradient(120% 90% at 50% 45%,#0b2c3c 0%,#061a26 52%,#030e16 100%)}
+#cover{background:#05161f;z-index:20}
+#next{position:fixed;right:44px;bottom:36px;transform:translateY(12px);opacity:0;visibility:hidden;transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1),background .2s,visibility .25s;min-width:148px;height:52px;padding:0 30px 2px;border-radius:7px;background:var(--red);font-size:22px;font-weight:600;box-shadow:0 10px 24px -8px rgba(5,25,30,.6);z-index:6}
+#next:hover{background:#ea4a38}#next:active{transform:translateY(2px)!important}
+.next #next{opacity:1;visibility:visible;transform:none}
+.moving #next,.moving #foot,.moving #told,.moving #marks,.moving #note,.moving #compass{opacity:0!important;visibility:hidden!important;transition:opacity .25s,visibility .25s}
+.moving #open,.moving #pad,.moving #look{pointer-events:none}
+#foot,#compass,#marks{transition:opacity .3s,visibility .3s}
+body:not([data-at=road]):not([data-at=home]) #compass{display:none}
+.noball #ball,.noball #open,.noball #pad{display:none}
+#marks{position:fixed;inset:0;pointer-events:none}body:not([data-at=field]) #marks{display:none}
+#marks button{position:absolute;left:0;top:0;padding:8px 10px;pointer-events:auto;font-size:21px;font-weight:600;white-space:nowrap;text-shadow:0 1px 3px rgba(3,18,26,.9),0 0 16px rgba(3,18,26,.75);border-radius:7px}
+#marks button::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .25s}
+#marks button:is(:hover,.hot)::after{transform:none}
+.big #marks,.noted #marks{opacity:0;visibility:hidden}
+#note,#ask{position:fixed;left:44px;bottom:112px;max-width:min(560px,calc(100vw - 88px));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility .35s;text-shadow:0 1px 14px rgba(3,18,26,.75);pointer-events:none}
+.noted #note{opacity:1;visibility:visible;transform:none}
+#note h2,#ask{font-size:clamp(44px,5vw,76px);line-height:1;font-weight:600;letter-spacing:-.02em;margin:0 0 10px -3px}
+#note p{font-size:23px;line-height:1.35}
+#ask{margin-bottom:0}.ask #ask::before{border-image:radial-gradient(closest-side,rgba(5,26,30,.7),rgba(5,26,30,.62) 62%,rgba(5,26,30,0)) 1 fill/0/110px 190px 120px 190px}#ask button{padding:0;letter-spacing:inherit;line-height:inherit;border-radius:7px;text-align:left}#ask button:active{opacity:.65}
+.ask:not(.big):not(.sent):not(.noted):not(.moving):not(.bout) #ask{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.big:not(.told) #next{opacity:0;visibility:hidden}body:has(#eggs button:focus-visible) #ask{opacity:0!important}
+#back{display:none;pointer-events:auto;margin-top:14px;padding:8px 0;font-size:20px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.back #back{display:block}
+#note::before,#ask::before{content:'';position:absolute;z-index:-1;inset:0;border-image:radial-gradient(closest-side,rgba(5,26,30,.66),rgba(5,26,30,.46) 50%,rgba(5,26,30,0)) 1 fill/0/110px 170px 120px 190px;pointer-events:none}
+#see{display:inline-block;margin-top:14px;margin-right:26px;padding:8px 0;color:inherit;font-size:20px;font-weight:600;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px;pointer-events:auto}#see[hidden]{display:none}.back #see:not([hidden])+#back{display:inline-block}
+#eggs button{position:fixed;left:44px;bottom:112px;display:none;padding:10px 18px;border-radius:7px;background:rgba(5,26,30,.8);font-size:20px;font-weight:600;clip-path:inset(50%)}#eggs button:focus-visible{clip-path:none}[data-at=road] #eggs [data-in~=road],[data-at=home] #eggs [data-in~=home],[data-at=city] #eggs [data-in~=city]{display:block}
+.moving #eggs,.bout #eggs{display:none}.bout #next,.bout #foot{opacity:0;visibility:hidden}.bout:not(.noted) #note{opacity:1;visibility:visible;transform:none}.bout:not(.noted) #note>:not(#back){display:none}.bout #back{display:block}
+#score{position:fixed;left:0;right:0;top:92px;display:none;justify-content:center;gap:min(46vw,620px);font-size:clamp(84px,9vw,140px);line-height:1;font-variant-numeric:tabular-nums;pointer-events:none;text-shadow:0 2px 22px rgba(5,40,50,.75),0 1px 4px rgba(5,40,50,.45)}.bout #score{display:flex}#score b{font-weight:600;min-width:.7em;text-align:center}#score b.hit{animation:hit .4s cubic-bezier(.2,.9,.3,1)}@keyframes hit{from{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){#score b.hit{animation:none}}
+@media (min-width:641px){[data-at=road] #ask{font-size:clamp(40px,min(5vw,calc((50vw - 28vh - 61px)/5.45)),76px)}[data-at=chip] #note h2{font-size:clamp(46px,(50vw - 48.9vh - 62px)/3.9,76px)}[data-at=chip] #note p{font-size:clamp(20px,1.45vw,23px);max-width:10.7em}}
+#hush{display:none;font-size:inherit;margin-left:0}.sound #hush{display:inline}
+[data-at=field] header,[data-at=chip] header,[data-at=city] header{background:linear-gradient(to bottom,rgba(5,20,30,.86),rgba(5,20,30,.6) 50%,rgba(5,20,30,0))}
+[data-at=drums] header,[data-at=drums] #shade{display:none}
+#dm,#dmui{display:none}[data-at=drums] #dm,[data-at=drums] #dmui{display:block}
+#dm{position:fixed;left:0;top:0;transform-origin:0 0;width:100%;height:calc(100% - 96px)}[data-at=drums]{background:#0d2a24}[data-at=drums] #world{visibility:hidden}[data-at=drums] #look{visibility:hidden}@media (max-width:640px){#dm{height:calc(100% - 90px)}}
+#dmui{position:fixed;inset:0;user-select:none;-webkit-user-select:none;touch-action:none}
+#dmui>*{position:absolute;margin:0;padding:0;border:0;background:none;appearance:none;cursor:pointer;touch-action:none;border-radius:10px;outline:0;color:transparent;font-size:1px;overflow:hidden}
+#dmui>[role=slider]{cursor:grab;border-radius:50%}
+#dmui:not(.mouse)>:focus-visible{outline:3px solid #ffe3d6;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#all{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0 44px 72px;background:#0d3340;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#all[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+#all .top{position:sticky;top:0;z-index:1;display:flex;align-items:baseline;gap:30px;margin:0 -44px;padding:26px 44px 18px;background:#0d3340;font-size:18px}
+#all strong{font-weight:600;font-size:24px;margin-right:6px}#all nav{display:flex;gap:30px}#all nav a{color:inherit;text-decoration:none;padding:4px 0}#all nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#all .top button{margin-left:auto;padding:4px 0;font-weight:600}
+#all p{text-wrap:pretty}#all h1{font-size:clamp(38px,4.3vw,66px);line-height:1.04;font-weight:600;letter-spacing:-.025em;max-width:17em;margin:44px 0 26px -2px;text-wrap:balance}
+#all section{display:grid;grid-template-columns:minmax(170px,2fr) 9fr;gap:32px;padding-top:46px}
+#all h2{font-size:22px;font-weight:500;line-height:1.2;color:#a9cbd1;padding-top:5px;max-width:8em}
+#all ul{list-style:none;padding:0;display:grid;gap:24px}
+#all li{display:grid;grid-template-columns:minmax(250px,4fr) 6fr 170px;gap:32px;align-items:baseline;font-size:18px;line-height:1.42}
+#all li>:first-child{font-size:27px;font-weight:600;letter-spacing:-.015em;line-height:1.15;color:inherit;justify-self:start;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:6px}#all li>a:hover{color:#ffb7a8}
+#all time{color:#a9cbd1;text-align:right;white-space:nowrap}
+.flat{overflow:auto}.flat #all{display:block;animation:none}.flat #all button{display:none}.flat>:not(#all){display:none}
+header>*{white-space:nowrap}@media (max-width:640px){#stops{margin-left:-11px}#stops li{width:36px}#stops li:first-child span{left:14px}#marks button{padding:11px 10px}#hush{position:absolute;right:20px;top:56px;margin:0;padding:0 0 24px}#stops li+li::before{width:13px;right:calc(50% + 11px)}[data-at=chip] #note p{max-width:none!important}[data-at=chip] header{padding-bottom:84px;background:linear-gradient(to bottom,rgba(5,20,30,.9),rgba(5,20,30,.8) 58%,rgba(5,20,30,0))}[data-at=chip] #note::before{border-image:linear-gradient(rgba(5,20,30,0),rgba(5,20,30,.74) 32%,rgba(5,20,30,.86)) 1 fill/0/90px 22px 118px 22px}#see{margin-right:16px}#see,#back{font-size:18px}#next{right:20px;bottom:22px;min-width:110px;height:48px;padding:0 22px 2px;font-size:20px}#note,#ask{left:22px;bottom:118px;max-width:calc(100vw - 44px)}#ask{font-size:min(40px,10.3vw)}#note p{font-size:19px}#marks button{font-size:18px}
+ #all{padding:0 20px 56px}#all .top{flex-wrap:wrap;margin:0 -20px;padding:18px 20px 14px;gap:4px 20px;font-size:16px}#all strong{font-size:20px}#all .top button{order:1}#all nav{order:2;width:100%;gap:22px}#all nav a{padding:12px 0;margin:-4px 0}#all .top button{padding:12px 0;margin-top:-8px;margin-bottom:-8px}
+ #all h1{font-size:34px;margin:18px 0 0 -1px}#all section{display:block;padding-top:36px}#all h2{font-size:19px;padding:0 0 16px;max-width:none}#all ul{gap:22px}#all li{grid-template-columns:1fr;gap:4px;font-size:17px}#all li>:first-child{font-size:24px}#all time{text-align:left;font-size:16px}}
+</style>
+<noscript><style>body{overflow:auto}body>:not(#all){display:none}#all{display:block}#all button{display:none}</style></noscript>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
+<h1 class="sr">Leo Zhou</h1><canvas id="world" aria-hidden="true"></canvas>
+<div id="look" tabindex="0" role="application" aria-label="Roadside view"></div>
+<div id="shade"></div><div id="dusk"></div><h2 id="ask"><button>Where am I?</button></h2>
+<div id="void"><canvas id="stars" style="opacity:1"></canvas></div><canvas id="ball" aria-hidden="true"></canvas><canvas id="dm"></canvas><div id="dmui"></div><div id="say" class="sr" aria-live="polite"></div>
+<header><strong>Leo Zhou</strong><a href="./LeoZhou_resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="mailto:zhouleo2007@gmail.com">Contact</a><a href="#everything" id="every">Everything</a><button id="hush">Stop the beat</button></header>
+<div id="foot"><ol id="stops" aria-label="Stops"></ol><canvas id="compass" aria-hidden="true"></canvas></div>
+<section id="told" aria-live="polite"><div id="km"></div><h2>Auckland</h2><p>I grew up here and captained New Zealand’s junior fencing team.</p></section>
+<button id="open" aria-label="Open the globe"></button>
+<div id="pad" tabindex="0" role="application" aria-label="Globe"></div>
+<button class="act" id="guess">Guess</button>
+<div id="marks"></div><div id="eggs"></div><div id="score" role="img"><b>0</b><b>0</b></div><section id="note" aria-live="polite"><h2></h2><p></p><a id="see" target="_blank" rel="noopener" hidden>Open BlunderNet</a><button id="back">Back</button></section><button id="next">Next</button><dialog id="all" aria-label="Everything"><div class="top"><strong>Leo Zhou</strong><nav><a href="./LeoZhou_resume.pdf" target="_blank" rel="noopener">Résumé</a><a href="mailto:zhouleo2007@gmail.com">Contact</a><a href="https://github.com/leozh0u" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/leozhou8" target="_blank" rel="noopener">LinkedIn</a></nav><button type="button">Close</button></div>
+<h1>Computer Science at Rice University, graduating May 2028.</h1>
+<section><h2>Work</h2><ul>
+<li><b>KEWW</b><p>Founding Engineer. A catering platform on Next.js and AWS where one event record drives six linked documents.</p><time>Nov 2026 to present</time></li>
+<li><b>Rice Football</b><p>Full-Stack Developer with RiceApps. Co-developed the platform staff use to ask analysts questions and share coaching reports.</p><time>Sep 2026 to present</time></li>
+<li><b>Rice University</b><p>Undergraduate Research Assistant with Prof. Jiarong Xing. Added OpenRouter support to a FastAPI gateway.</p><time>Aug 2026 to present</time></li>
+<li><b>Westchase Hospitality Group</b><p>Software Engineer. Reconciled 603 HubSpot and Google Sheets records in a trial import with zero duplicates.</p><time>Sep to Nov 2026</time></li>
+<li><b>CanSemi</b><p>Software Engineer Intern in Test Engineering, Guangzhou. Wafer maps and report tooling that cut turnaround by about 75% for six engineers.</p><time>Jun to Aug 2026</time></li>
+<li><b>Inkstone Technologies</b><p>Software Engineer Intern. ABC Reads, a SwiftUI reader with on-device text recognition and a 113,000-entry Chinese dictionary.</p><time>Apr to Jun 2026</time></li>
+</ul></section>
+<section><h2>Projects</h2><ul>
+<li><a href="https://blundernet.com" target="_blank" rel="noopener">BlunderNet</a><p>A chess trainer with 3.25 million puzzles, live classrooms and an engine in C++.</p></li>
+<li><a href="https://leozh0u.github.io/from-scratch/" target="_blank" rel="noopener">From Scratch</a><p>A co-created crafting game with 1,044 recipes across five worlds.</p></li>
+<li><a href="https://vestigo.earth" target="_blank" rel="noopener">Vestigo</a><p>Works out where a photo was taken.</p></li>
+<li><a href="https://github.com/leozh0u/perch" target="_blank" rel="noopener">Perch</a><p>A floating video player for macOS.</p></li>
+<li><a href="https://github.com/leozh0u/notch-apple" target="_blank" rel="noopener">Notch Apple</a><p>Music controls in the Mac notch, built on Boring Notch.</p></li>
+<li><a href="https://github.com/leozh0u/seatlive" target="_blank" rel="noopener">SeatLive</a><p>Fifty requests for one seat, and only one gets it.</p></li>
+<li><b>Rice Wind Energy</b><p>Firmware for a three-phase wind turbine controller.</p></li>
+</ul></section>
+<section><h2>Sport, music and charity</h2><ul>
+<li><b>Fencing</b><p>Captained the New Zealand junior national team and fenced at Junior Worlds. Now co-president and coach at Rice.</p></li>
+<li><b>Physics Pathfinders</b><p>Charity president. Physics workshops for 600+ students across 22 schools.</p></li>
+<li><b>Drums</b><p>Rockschool Grade 8 with High Distinction.</p></li>
+</ul></section>
+</dialog><div id="cover"></div>
 
-  <nav id="nav">
-    <a href="#hero" class="nav-logo">LZ<span class="blade">/</span></a>
-    <div class="nav-links mono">
-      <a href="#hero">ME!</a>
-      <a href="#origin">origin</a>
-      <a href="#fencing">fencing</a>
-      <a href="#chess">chess</a>
-      <a href="#work">work</a>
-      <a href="#projects">projects</a>
-      <a href="#terminal">terminal</a>
-      <a href="#contact" class="nav-cta">contact</a>
-    </div>
-    <div class="progress"><span id="progress-bar"></span></div>
-  </nav>
-
-  <main class="world">
-  <div class="track" id="track">
-
-  <!-- ═══ 01 · HERO ═══ -->
-  <section id="hero" class="room r-hero">
-    <canvas id="field"></canvas>
-    <svg class="motif motif-epees" viewBox="0 0 400 400" aria-hidden="true">
-      <g stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none">
-        <path d="M40 360 L330 70"/><path d="M330 70 l14 -14"/>
-        <circle cx="94" cy="306" r="26"/>
-        <path d="M360 360 L70 70"/><path d="M70 70 l-14 -14"/>
-        <circle cx="306" cy="306" r="26"/>
-      </g>
-    </svg>
-    <div class="room-inner hero-inner">
-    <div class="hero-copy">
-      <p class="mono kicker">// en garde</p>
-      <h1 class="hero-name" id="hero-name">
-        <span>L</span><span>e</span><span>o</span>&nbsp;<span>Z</span><span>h</span><span>o</span><span>u</span>
-      </h1>
-      <p class="hero-sub">
-        CS @ <strong>Rice</strong> · full-stack software &amp; applied AI.
-      </p>
-      <p class="hero-build mono">I build <span id="typewriter" class="type"></span><span class="caret">▍</span></p>
-      <div class="hero-badges mono">
-        <span class="badge b-red">🤺 fencing</span>
-        <span class="badge b-blue">🥁 drums</span>
-        <span class="badge b-green">♟ chess</span>
-        <span class="badge b-yellow">🧱 lego</span>
-      </div>
-      <p class="hero-live mono">
-        <a href="https://blundernet.com" target="_blank" rel="noopener">
-          <span class="live-dot" aria-hidden="true"></span>blundernet.com is live ↗
-        </a>
-        <span class="hero-live-note">3.25 million puzzles, bots and post-game review</span>
-      </p>
-      <p class="hero-live mono">
-        <a href="https://vestigo.earth" target="_blank" rel="noopener">
-          <span class="live-dot" aria-hidden="true"></span>vestigo.earth is live ↗
-        </a>
-        <span class="hero-live-note">where a photo was taken, and how much to believe it</span>
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-solid" href="#projects">Projects</a>
-        <a class="btn btn-ghost" href="#chess">Play me in chess</a>
-        <a class="btn btn-ghost" href="mailto:zhouleo2007@gmail.com">📧 Email me</a>
-      </div>
-      <p class="hero-contact mono">
-        <a href="https://linkedin.com/in/leozhou8" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/leozh0u" target="_blank" rel="noopener">GitHub ↗</a>
-        <span aria-hidden="true">·</span>
-        <a href="LeoZhou_resume.pdf" download>Résumé ↓</a>
-      </p>
-    </div>
-    <figure class="hero-photo">
-      <img src="photos/leo-macau.webp" alt="Leo Zhou" loading="lazy">
-      <figcaption class="mono">the Parisian · Macau 🇲🇴</figcaption>
-    </figure>
-    </div>
-  </section>
-
-  <!-- ═══ 02 · ORIGIN · atlas ═══ -->
-  <section id="origin" class="room r-geo">
-    <div class="room-inner">
-      <header class="room-head">
-        <p class="kicker mono">01 · origin</p>
-        <h2>Guess where I'm from</h2>
-      </header>
-      <div class="atlas-layout">
-        <div class="gg-frame">
-          <div class="gg-view">
-          <div class="gg-compass mono" aria-hidden="true"><span>SW</span><span>W</span><span>NW</span><b>N</b><span>NE</span><span>E</span><span>SE</span></div>
-          <svg class="gg-scene" viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice" aria-label="a very New Zealand road">
-            <defs>
-              <linearGradient id="gg-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#a8dcf5"/>
-                <stop offset="0.55" stop-color="#cfeef7"/>
-                <stop offset="1" stop-color="#eaf6e3"/>
-              </linearGradient>
-            </defs>
-            <rect width="900" height="430" fill="url(#gg-sky)"/>
-            <circle cx="170" cy="72" r="34" fill="#fff4c2" opacity="0.9"/>
-            <!-- hills -->
-            <path d="M0,240 Q140,150 300,225 T620,215 T900,230 L900,430 L0,430 Z" fill="#9ccb7a"/>
-            <path d="M0,290 Q200,215 430,275 T900,280 L900,430 L0,430 Z" fill="#7db95e"/>
-            <!-- road -->
-            <path d="M370,430 L448,268 L470,268 L560,430 Z" fill="#8f8f8f"/>
-            <path d="M455,290 l3,0 l1,14 -5,0 Z M451,320 l6,0 l2,22 -10,0 Z M444,360 l10,0 l3,32 -16,0 Z M436,404 l14,0 l3,26 -22,0 Z" fill="#fffdf5"/>
-            <!-- roadside bollard: the NZ meta, left verge -->
-            <g transform="translate(305,288) scale(1.4)">
-              <rect x="0" y="0" width="14" height="76" rx="3" fill="#fffdf5" stroke="#5c5c5c" stroke-width="1.5"/>
-              <rect x="0" y="10" width="14" height="16" fill="#e6392f"/>
-              <rect x="2.5" y="13.5" width="9" height="9" rx="1.5" fill="#ffd9d6"/>
-            </g>
-            <!-- SH1 shield, right verge -->
-            <g transform="translate(592,308)">
-              <rect x="-4" y="18" width="6" height="58" fill="#7a7a7a"/>
-              <path d="M-1,0 L26,0 Q30,0 30,5 L30,26 Q30,40 14,46 Q-2,40 -2,26 L-2,5 Q-2,0 -1,0 Z" fill="#e6392f" stroke="#fff" stroke-width="2.5" transform="translate(-15,-28)"/>
-              <text x="-1" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="17" fill="#fff">1</text>
-            </g>
-            <!-- power poles -->
-            <g stroke="#6b5b46" stroke-width="4" opacity="0.85">
-              <line x1="120" y1="330" x2="120" y2="215"/><line x1="96" y1="228" x2="144" y2="228"/>
-              <line x1="230" y1="305" x2="230" y2="228"/><line x1="214" y1="236" x2="246" y2="236"/>
-            </g>
-            <path d="M120,222 Q175,242 230,234" fill="none" stroke="#5c5044" stroke-width="1.6" opacity="0.7"/>
-            <!-- sheep. always sheep. -->
-            <text x="180" y="308" font-size="30">🐑</text>
-            <text x="252" y="290" font-size="22">🐑</text>
-            <text x="690" y="345" font-size="34">🐑</text>
-            <text x="770" y="308" font-size="20">🐑</text>
-            <text x="60" y="378" font-size="26">🌿</text>
-            <text x="820" y="392" font-size="26">🌿</text>
-          </svg>
-
-          <div class="gg-mini">
-            <div class="atlas-head mono">
-              <span><span class="atlas-count" data-count="22">0</span> countries</span>
-              <span class="atlas-legend"><i class="chip chip-been"></i> been <i class="chip chip-not"></i> not yet</span>
-            </div>
-            <div id="worldmap" class="worldmap" aria-label="countries visited"></div>
-            <div id="map-tip" class="map-tip mono"></div>
-          </div>
-          </div>
-
-          <div class="gg-result">
-            <div class="gg-bar"><span id="gg-fill"></span></div>
-            <p class="mono gg-result-line"><b class="gg-points" data-count="5000">0</b> points · it was <strong>Auckland, New Zealand</strong> · the bollard gave it away</p>
-          </div>
-        </div>
-        <div class="geo-text">
-          <p>
-            Grew up in <strong>Auckland</strong>, spent most of my teens fencing for the national team, which is what
-            most of those pins are. Now at <strong>Rice</strong> studying computer science,
-            graduating May 2028, 3.92 GPA so far.
-          </p>
-          <p>
-            I only switched into CS recently, after starting out in Electrical and Computer Engineering,
-            so I've had a fair bit of catching up to do. The engineering background still shows in what
-            I like to build: firmware, tiny ML models, real-time systems, and lately full products
-            people can actually use.
-          </p>
-          <p class="geo-vestigo">
-            The bollard habit turned into a project. <a href="#projects">Vestigo</a> is an agent that
-            geolocates a photograph and has to cite the evidence for every claim it makes, which is
-            the same game with the guessing taken out. It is live at
-            <a class="geo-xlink" href="https://vestigo.earth" target="_blank" rel="noopener">vestigo.earth</a>.
-          </p>
-          <ul class="geo-facts mono">
-            <li>🎓 CS @ Rice · 3.92</li>
-            <li>🌏 English · Mandarin · Spanish</li>
-            <li>✈️ 22 countries, 4 continents</li>
-            <li>🔌 started in ECE, switched to CS</li>
-          </ul>
-          <figure class="bollard-card">
-            <img src="photos/NZ_Bollard.webp" alt="NZ roadside bollard, front and back" loading="lazy">
-            <figcaption class="mono">the giveaway: NZ bollards, front &amp; back. study it.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 03 · FENCING ═══ -->
-  <section id="fencing" class="room r-piste">
-    <div class="piste-stripes" aria-hidden="true"></div>
-    <div class="room-inner">
-      <header class="room-head">
-        <p class="kicker mono">02 · fencing</p>
-        <h2>Ten years fencing</h2>
-      </header>
-      <button class="scorebox" id="scorebox" type="button"
-              aria-label="Fencing scoreboard, 14 all. Score the winning touch.">
-        <span class="sb-side">
-          <span class="sb-lamp sb-red" aria-hidden="true"></span>
-          <span class="sb-name mono">ZHOU</span>
-          <span class="sb-score" id="sb-home">14</span>
-        </span>
-        <span class="sb-clock mono" id="sb-clock">00:03</span>
-        <span class="sb-side">
-          <span class="sb-score">14</span>
-          <span class="sb-name mono">DOUBT</span>
-          <span class="sb-lamp sb-green" aria-hidden="true"></span>
-        </span>
-      </button>
-      <div class="fencing-stats">
-        <div class="stat s-red"><span class="stat-num" data-count="27">0</span><span class="stat-label">national first places</span></div>
-        <div class="stat s-blue"><span class="stat-num" data-count="30">0</span><span class="stat-label">+ NZ &amp; Oceania titles</span></div>
-        <div class="stat s-green"><span class="stat-num" data-count="30">0</span><span class="stat-label">+ young fencers coached</span></div>
-        <div class="stat s-yellow"><span class="stat-num" data-count="2">0</span><span class="stat-label">national teams captained</span></div>
-      </div>
-      <div class="fencing-grid">
-        <div class="bout-card">
-          <h3>🌍 World stage</h3>
-          <p>Cadet, junior, and senior level for New Zealand: World Championships, World Cups, Junior Commonwealth Games.</p>
-        </div>
-        <div class="bout-card">
-          <h3>🥇 Captaincy</h3>
-          <p>Led the junior and cadet national teams, and took the junior team to an Oceania title.</p>
-        </div>
-        <div class="bout-card">
-          <h3>🤝 Coaching</h3>
-          <p>Coached 30+ young fencers and refereed 50+ bouts. Still in it: I'm co-president, coach and website manager for the Rice Fencing Club.</p>
-        </div>
-      </div>
-      <p class="offpiste-label mono">off the piste · back home in Auckland</p>
-      <div class="offpiste-row">
-        <article class="offpiste">
-          <span class="offpiste-icon">🔭</span>
-          <div>
-            <h3>Physics Pathfinders <span class="offpiste-role mono">president · 2023-25</span></h3>
-            <p>Student-led charity taking hands-on physics workshops into schools that had no equipment to run them. I led the team, designed and prototyped the experiments we taught, and handled teacher outreach. <strong>600+ students across 22 schools.</strong></p>
-          </div>
-        </article>
-        <article class="offpiste">
-          <span class="offpiste-icon">🧭</span>
-          <div>
-            <h3>Kristin School <span class="offpiste-role mono">intl. student coordinator · 2024</span></h3>
-            <p>Two friends and I built a resource hub for incoming international students: videos and guides on New Zealand culture, virtual campus tours, and the practical school information nobody hands you.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 04 · CHESS · playable ═══ -->
-  <section id="chess" class="room r-chess">
-    <div class="room-inner chess-inner">
-      <header class="room-head">
-        <p class="kicker mono">03 · skills</p>
-        <h2>Play me</h2>
-        <p class="blurb">Every white piece is something I work with. The real engine is on <a class="chess-xlink" href="https://blundernet.com" target="_blank" rel="noopener">blundernet.com</a>, with 3.25 million puzzles and a bot ladder.</p>
-      </header>
-      <div class="chess-layout">
-        <div class="board-wrap">
-          <div id="board" class="board" aria-label="chess board"></div>
-        </div>
-        <aside class="dossier">
-          <p class="dossier-status mono" id="chess-status">your move</p>
-          <div class="dossier-card" id="dossier">
-            <span class="dossier-piece" id="dossier-piece">♟</span>
-            <h3 id="dossier-name">Pick a piece</h3>
-            <p class="mono" id="dossier-line">every piece on your side is a skill</p>
-          </div>
-          <div class="captures mono" id="captures"></div>
-          <button class="btn btn-ghost btn-sm" id="chess-reset">↺ rematch</button>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 05 · WORK ═══ -->
-  <section id="work" class="room r-ski">
-    <div class="snow" aria-hidden="true"></div>
-    <svg class="mountains" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path class="mtn mtn-far" d="M0,320 L180,120 L300,220 L470,60 L640,260 L820,90 L1000,240 L1180,110 L1340,230 L1440,150 L1440,320 Z"/>
-      <path class="mtn mtn-near" d="M0,320 L120,200 L320,320 L520,170 L760,320 L980,180 L1200,320 L1360,220 L1440,320 Z"/>
-      <path class="mtn-cap" d="M470,60 L510,110 L470,100 L440,120 Z"/>
-      <path class="mtn-cap" d="M820,90 L860,140 L815,128 L785,150 Z"/>
-    </svg>
-    <div class="room-inner">
-      <header class="room-head">
-        <p class="kicker mono">04 · work</p>
-        <h2>Gates cleared so far</h2>
-      </header>
-      <div class="run" id="run">
-      <div class="slope-deco" aria-hidden="true">
-        <div class="lift">
-          <span class="lift-cable"></span>
-          <span class="lift-pylon" style="--y:7%"></span>
-          <span class="lift-pylon" style="--y:30%"></span>
-          <span class="lift-pylon" style="--y:53%"></span>
-          <span class="lift-pylon" style="--y:76%"></span>
-          <span class="lift-pylon" style="--y:96%"></span>
-          <span class="lift-chair" style="--y:12%;--d:0s"><i class="ch-arm"></i><i class="ch-seat"></i></span>
-          <span class="lift-chair" style="--y:34%;--d:-7s"><i class="ch-arm"></i><i class="ch-seat"></i><i class='ch-legs'></i></span>
-          <span class="lift-chair" style="--y:57%;--d:-14s"><i class="ch-arm"></i><i class="ch-seat"></i></span>
-          <span class="lift-chair" style="--y:80%;--d:-21s"><i class="ch-arm"></i><i class="ch-seat"></i></span>
-        </div>
-        <div class="deco pine t1" style="--x:3%;--y:4%;--s:1.15"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t2" style="--x:9%;--y:8%;--s:0.8"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:2%;--y:13%;--s:1.0"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:7%;--y:18%;--s:0.62"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:12%;--y:15%;--s:0.5"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:3%;--y:24%;--s:1.1"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t2" style="--x:9%;--y:29%;--s:0.75"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:1%;--y:35%;--s:0.95"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:6%;--y:41%;--s:0.55"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:2%;--y:47%;--s:1.2"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t2" style="--x:10%;--y:52%;--s:0.7"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:3%;--y:58%;--s:0.9"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:8%;--y:64%;--s:0.5"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:1%;--y:70%;--s:1.1"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t2" style="--x:7%;--y:76%;--s:0.72"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:2%;--y:83%;--s:1.0"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:9%;--y:88%;--s:0.6"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t1" style="--x:4%;--y:94%;--s:1.15"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t2" style="--x:93%;--y:20%;--s:0.7"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:96%;--y:46%;--s:0.55"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t2" style="--x:92%;--y:74%;--s:0.8"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco pine t3" style="--x:97%;--y:90%;--s:0.6"><svg viewBox="0 0 40 62"><path class="p-body" d="M20 2 L33 24 H26 L36 44 H24 v14 h-8 V44 H4 L14 24 H7 Z"/><rect class="p-trunk" x="17.5" y="56" width="5" height="6"/></svg></div>
-        <div class="deco rock" style="--x:13%;--y:33%;--s:1.0"><svg viewBox="0 0 46 26"><path d="M3 25 Q7 9 18 8 Q26 0 34 9 Q44 12 43 25 Z"/></svg></div>
-        <div class="deco rock" style="--x:5%;--y:55%;--s:0.7"><svg viewBox="0 0 46 26"><path d="M3 25 Q7 9 18 8 Q26 0 34 9 Q44 12 43 25 Z"/></svg></div>
-        <div class="deco rock" style="--x:11%;--y:71%;--s:1.1"><svg viewBox="0 0 46 26"><path d="M3 25 Q7 9 18 8 Q26 0 34 9 Q44 12 43 25 Z"/></svg></div>
-        <div class="deco rock" style="--x:90%;--y:58%;--s:0.8"><svg viewBox="0 0 46 26"><path d="M3 25 Q7 9 18 8 Q26 0 34 9 Q44 12 43 25 Z"/></svg></div>
-        <div class="deco rock" style="--x:15%;--y:86%;--s:0.65"><svg viewBox="0 0 46 26"><path d="M3 25 Q7 9 18 8 Q26 0 34 9 Q44 12 43 25 Z"/></svg></div>
-        <div class="deco egg snowman" style="--x:11%;--y:24%;--s:1" title="hello"><svg viewBox="0 0 30 44"><circle cx="15" cy="33" r="10"/><circle cx="15" cy="18" r="7.5"/><circle cx="15" cy="7" r="5.5"/><path class="e-nose" d="M20 7 l7 1.5 -7 1.5 z"/><circle class="e-eye" cx="13" cy="6" r="0.9"/><circle class="e-eye" cx="17" cy="6" r="0.9"/></svg></div>
-        <div class="deco egg lostski" style="--x:6%;--y:49%;--s:1" title="someone had a bad day"><svg viewBox="0 0 24 40"><rect x="9" y="2" width="5" height="34" rx="2.5" transform="rotate(16 11 20)"/><path class="e-tip" d="M6 3 q5 -4 9 1 z"/></svg></div>
-        <div class="deco egg yeti" style="--x:2%;--y:66%;--s:1" title="do not tell anyone"><svg viewBox="0 0 34 30"><path d="M4 30 V14 a13 13 0 0 1 26 0 V30 Z"/><circle class="e-eye" cx="12" cy="15" r="2"/><circle class="e-eye" cx="22" cy="15" r="2"/><path class="e-mouth" d="M11 22 q6 5 12 0"/></svg></div>
-        <div class="deco egg sign" style="--x:14%;--y:41%;--s:1" title="piste closed, allegedly"><svg viewBox="0 0 30 40"><rect x="13.5" y="14" width="3" height="26"/><path class="s-plate" d="M2 2 h26 v13 H2 Z"/><text x="15" y="11.5" text-anchor="middle">SLOW</text></svg></div>
-        <div class="deco egg glove" style="--x:88%;--y:38%;--s:1" title="dropped from the lift"><svg viewBox="0 0 20 20"><path d="M5 19 V8 a3 3 0 0 1 6 0 V4 a2 2 0 0 1 4 0 v11 Z"/></svg></div>
-      </div>
-        <svg class="run-svg" viewBox="0 0 600 1576" preserveAspectRatio="none" aria-hidden="true">
-          <path class="run-piste" vector-effect="non-scaling-stroke" d="M300,40 C300,130 120,160 120,262 C120,372 480,372 480,482 C480,592 120,592 120,702 C120,812 480,812 480,922 C480,1032 120,1032 120,1142 C120,1252 480,1258 480,1368 C480,1458 300,1476 300,1536"/>
-          <path class="run-track" id="run-track" vector-effect="non-scaling-stroke" d="M300,40 C300,130 120,160 120,262 C120,372 480,372 480,482 C480,592 120,592 120,702 C120,812 480,812 480,922 C480,1032 120,1032 120,1142 C120,1252 480,1258 480,1368 C480,1458 300,1476 300,1536"/>
-        </svg>
-        <div class="skier" id="skier" aria-hidden="true">&#9975;</div>
-        <div class="gates">
-          <article class="gate">
-            <p class="gate-date mono">Nov 2026 → present</p>
-            <h3>KEWW · Founding Engineer</h3>
-            <p class="gate-loc mono">Houston · part-time</p>
-            <p>I lead product and engineering on Kasheww, using AI coding tools for implementation and reviewing the results. It takes event teams from reviewed intake to proposals, BEOs and invoices, with deterministic pricing, fixed issued versions and role-based access. The new interface is live in an invitation-only AWS beta on mock events; real-data migration and staff acceptance are next.</p>
-            <p>In local production-build tests with 264 synthetic events on an emulated 10 Mbps/100 ms connection, returning to Overview fell from 0.88 to 0.39 seconds. Across page returns, data fell from about 460 KB to 4 to 12 KB.</p>
-            <p class="gate-tags mono">Next.js · TypeScript · Gemini · Postgres · AWS</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Sep 2026 → present</p>
-            <h3>RiceApps × Rice Football · Full-Stack Developer</h3>
-            <p class="gate-loc mono">Rice Football Analytics</p>
-            <p>Co-developing the Next.js platform Rice Football staff use to ask analysts questions and share coaching reports. I built and merged the typed Hudl IQ client, which retrieved 177 plays from one game and validated 12,100 tracking positions for 22 players on one play, and the <a href="https://github.com/rice-apps/rice-football/pull/19" target="_blank" rel="noopener">PFF client</a> with JWT reuse and response validation. My <a href="https://github.com/rice-apps/rice-football/pull/25" target="_blank" rel="noopener">franchise importer</a> is merged too: it loaded 504 NCAA teams into the development Supabase database by Pro Football Focus ID with no duplicates on a repeat import, and has 34 offline tests. The team's work includes CFBD access, Supabase-backed coaching Q&amp;A, a report-library prototype and a fixture-backed R package.</p>
-            <p class="gate-tags mono">Next.js · TypeScript · GraphQL · Supabase · vendor APIs</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Aug 2026 → present</p>
-            <h3>Rice University · Undergraduate Research Assistant</h3>
-            <p class="gate-loc mono">Houston · Prof. Jiarong Xing</p>
-            <p>Working with Professor Jiarong Xing's group on model routing for Claude Code and Codex. I implemented OpenRouter's automatic routing through the group's existing Python/FastAPI proxy, and bounded live tool-call runs work with both CLIs. My pull request is ready for review. I haven't measured routing quality or cost yet. Earlier, I fixed OAuth refresh, repeat Keychain prompts and SSH usage tracking in TokenGate.</p>
-            <p class="gate-tags mono">Python · FastAPI · OpenRouter · OAuth · SSH</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Sep 2026 → Nov 2026</p>
-            <h3>Westchase Hospitality Group · Software Engineer</h3>
-            <p class="gate-loc mono">Houston · part-time</p>
-            <p>Internal tools: event-intake work, and a local LangGraph/FFmpeg video-review pilot with SQLite checkpoints, where approval is tied to the exact version someone reviewed. It was a supervised pilot, not an autonomous marketing team. The email-retrieval work uses Postgres/pgvector and remains a prototype, without a full index or measured retrieval quality.</p>
-            <p class="gate-tags mono">Python · LangGraph · FFmpeg · SQLite · pgvector</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Jun 2026 → Aug 2026</p>
-            <h3>CanSemi · SWE Intern</h3>
-            <p class="gate-loc mono">Test Engineering Team</p>
-            <p>Six test engineers used the Python/Postgres pipeline I built to replace manual log processing. It parsed 500+ binary test-equipment logs and processed 40 wafer lots in under a minute. Eight FastAPI endpoints and a React/Canvas wafer map gave them searchable results and drill-downs, cutting report turnaround by about 75%.</p>
-            <p class="gate-tags mono">Python · FastAPI · PostgreSQL · React</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Apr 2026 → Jun 2026</p>
-            <h3>Inkstone Technologies · SWE Intern</h3>
-            <p class="gate-loc mono">Remote</p>
-            <p>At Inkstone I worked on ABC Reads, a SwiftUI reading app that adapts to the Chinese characters each reader knows. Apple Vision OCR adds pronunciation to unfamiliar characters. I also processed and frequency-ranked a 113,000-entry dictionary into SQLite for offline search.</p>
-            <p class="gate-tags mono">Swift · SwiftUI · Vision · SQLite · Python</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Oct 2025 → Apr 2026</p>
-            <h3>Rice Wind Energy · Embedded</h3>
-            <p class="gate-loc mono">Houston</p>
-            <p>ESP32 firmware for a three-phase wind turbine controller: RPM, power and pitch sensing, a six-state safety state machine, and peak-power tracking.</p>
-            <p class="gate-tags mono">C/C++ · ESP32 · control systems</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Nov 2025 → Feb 2026</p>
-            <h3>A-Lab @ Rice · Research</h3>
-            <p class="gate-loc mono">Houston</p>
-            <p>COMSOL simulations for a solar thermal desalination project: parameter sweeps and analysis to push model efficiency.</p>
-            <p class="gate-tags mono">COMSOL · simulation</p>
-          </article>
-          <article class="gate">
-            <p class="gate-date mono">Jun 2025 → Jul 2025</p>
-            <h3>Epal Electrical · EE Intern</h3>
-            <p class="gate-loc mono">Auckland</p>
-            <p>First engineering job, on the design team for large commercial buildings. Load calculations, circuit sizing, wiring and conduit selection against AS/NZS 3000:2018, plus site inspections checking installed work against the plans. Working to a written standard was the useful part: every choice had to hold up against a specific clause, not against what felt reasonable.</p>
-            <p class="gate-tags mono">AS/NZS 3000 · load calcs · site work</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 06 · PROJECTS ═══ -->
-  <section id="projects" class="room r-lego">
-    <div class="stud-bg" aria-hidden="true"></div>
-    <div class="room-inner">
-      <header class="room-head">
-        <p class="kicker mono">05 · projects</p>
-        <h2>Brick by brick</h2>
-      </header>
-      <div class="lego-grid">
-        <article class="lego-card lego-green" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <h3><a href="https://blundernet.com" target="_blank" rel="noopener">BlunderNet ↗</a></h3>
-          <p class="lego-sub mono">chess practice at blundernet.com</p>
-          <p>I made LeetCode for chess. There are 3.25 million puzzles with five filters I can combine, a bot ladder, and a classroom mode where a coach sends a position and sees answers grouped by move. Stockfish review grades a move by the winning chances it cost. Every position is written out for a screen reader too.</p>
-          <p>The backend became a project of its own. Uniform puzzle selection went from <strong>1.4 s to 0.9 ms</strong> with indexed shuffle keys and size-weighted cells. The live site runs on one EC2 box. I also built a separate Terraform deployment with stateless Go APIs, Redis game state and SQS-fed ONNX workers: a steady load test returned 270/270 replies at 1.5 games/s, with 1.25 s p95. A separate queue test scaled workers from one to four and drained the backlog. An October live check missed the latency target for heavy puzzle filters.</p>
-          <p class="lego-tags mono">Go · AWS · Terraform · Postgres · Redis · ONNX · k6</p>
-          <p class="lego-links mono"><a href="https://blundernet.com" target="_blank" rel="noopener">play it ↗</a> · <a href="https://github.com/leozh0u/blundernet" target="_blank" rel="noopener">code ↗</a></p>
-        </article>
-        <article class="lego-card lego-white" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <h3><a href="https://github.com/leozh0u/blundernet-engine" target="_blank" rel="noopener">BlunderNet Engine ↗</a></h3>
-          <p class="lego-sub mono">the network and the search</p>
-          <p>AlphaZero-style engine: residual CNN with policy and value heads, PUCT Monte-Carlo tree search written in C++ and bridged to Python with pybind11 for a <strong>1.8× speedup</strong>. A scheduled GitHub Actions pipeline runs the whole cycle without me, pulling fresh games from the top Lichess blitz players, retraining, and evaluating. Self-play feeds back in too, though the supervised stream is what does most of the work so far. Strength gets checked against held-out move prediction, a 1,200-puzzle tactics suite, and matches versus Stockfish.</p>
-          <p class="lego-tags mono">PyTorch · C++ · pybind11 · GitHub Actions</p>
-        </article>
-        <article class="lego-card lego-blue" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <h3><a href="https://github.com/leozh0u/vestigo" target="_blank" rel="noopener">Vestigo ↗</a></h3>
-          <p class="lego-sub mono">recorded investigations at vestigo.earth</p>
-          <p>An agent that tells me where a photo was taken and how much to believe it. Every claim cites evidence on its board, and a street-level answer needs street-level evidence. I care about whether its confidence matches its accuracy: being confidently wrong about a country is a fairly impressive way to lose GeoGuessr.</p>
-          <p>I trained its classifier on 64,865 street-level images, split by location so nearby photos cannot appear on both sides of the evaluation. Swapping CLIP ViT-L/14 for SigLIP reduced median error from 198 km to <strong>142 km</strong>, with 51.6% cell accuracy and <strong>3.7% calibration error</strong> after temperature scaling. The agent and classifier are evaluated separately; those are classifier results.</p>
-          <p class="lego-tags mono">Python · LLM agents · tool calling · PyTorch · CLIP/SigLIP · eval harness · pytest</p>
-          <p class="lego-links mono"><a href="https://vestigo.earth" target="_blank" rel="noopener">see it ↗</a> · <a href="https://github.com/leozh0u/vestigo" target="_blank" rel="noopener">code ↗</a> · <a href="https://github.com/leozh0u/vestigo/blob/main/results/agent.md" target="_blank" rel="noopener">what it scores ↗</a></p>
-        </article>
-        <article class="lego-card lego-yellow" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <h3><a href="https://leozh0u.github.io/from-scratch/" target="_blank" rel="noopener">From Scratch ↗</a></h3>
-          <p class="lego-sub mono">hackrice 16, three of us · 1,047 things, each with a source</p>
-          <p>A crafting game we built at HackRice 16. Start with stone, wood and plant fibre, combine two, and work towards <strong>1,047 things</strong>, each with a source. The aluminium can traces twenty-two ancestors back to a stone and a stick. There are five small worlds now, each with a kit to make from scratch.</p>
-          <p>The recipe graph runs offline in the browser. Rules explain failed combinations locally; Gemini is only called for extra explanations. Hints come from the graph's solver. Citations distinguish human review from automated checks, and environmental figures require a source someone has read.</p>
-          <p class="lego-tags mono">React · TypeScript · Vite · Vercel · Gemini · Playwright · k6</p>
-          <p class="lego-links mono"><a href="https://leozh0u.github.io/from-scratch/" target="_blank" rel="noopener">play it ↗</a> · <a href="https://github.com/leozh0u/from-scratch" target="_blank" rel="noopener">code ↗</a></p>
-        </article>
-      </div>
-
-      <p class="shelf-label mono">also on the shelf</p>
-      <div class="lego-grid lego-grid-sm">
-        <article class="lego-card lego-navy compact" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <h3><a href="https://github.com/leozh0u/seatlive" target="_blank" rel="noopener">SeatLive ↗</a></h3>
-          <p class="lego-sub mono">two people, one seat, one winner</p>
-          <p>Atomic conditional updates and Redis holds that expire on their own. CI fires 50 concurrent requests at one seat every build and fails unless exactly one wins.</p>
-          <p class="lego-tags mono">FastAPI · PostgreSQL · Redis · Docker</p>
-        </article>
-        <article class="lego-card lego-black compact" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <img class="project-icon" src="photos/projects/perch.webp" width="48" height="48" alt="" loading="lazy">
-          <h3><a href="https://github.com/leozh0u/perch" target="_blank" rel="noopener">Perch ↗</a></h3>
-          <p class="lego-sub mono">a video beside whatever I'm doing</p>
-          <p>A floating macOS video player I built while practising on Zetamac. Paste a YouTube link, queue a few videos and keep watching across apps. Playback controls, global shortcuts and an optional second player.</p>
-          <p class="lego-tags mono">Electron · JavaScript · macOS</p>
-        </article>
-        <article class="lego-card lego-red compact" data-tilt>
-          <div class="lego-studs"><span></span><span></span><span></span><span></span></div>
-          <img class="project-icon" src="photos/projects/notch-apple.webp" width="48" height="48" alt="" loading="lazy">
-          <h3><a href="https://github.com/leozh0u/notch-apple" target="_blank" rel="noopener">Notch Apple ↗</a></h3>
-          <p class="lego-sub mono">music in the Mac notch</p>
-          <p>My extension of <a href="https://github.com/TheBoredTeam/boring.notch" target="_blank" rel="noopener">Boring Notch</a>, with a native Spotify library browser, PKCE sign-in and Keychain token storage. I added device-targeted playback, a focus dial and an upcoming-calendar view.</p>
-          <p class="lego-tags mono">SwiftUI · AppKit · Spotify API · OAuth</p>
-        </article>
-      </div>
-
-      <div class="workbench">
-        <p class="workbench-label mono">🔧 on the workbench</p>
-        <div class="wip-row">
-          <article class="wip">
-            <span class="wip-icon">🗄️</span>
-            <h3>Kasheww</h3>
-            <p class="mono">new interface live in an invitation-only beta on mock events; real data and staff acceptance next</p>
-          </article>
-          <article class="wip">
-            <span class="wip-icon">🧭</span>
-            <h3>LLM routing</h3>
-            <p class="mono">OpenRouter automatic routing working for Claude Code and Codex; pull request ready for review</p>
-          </article>
-          <article class="wip wip-small">
-            <span class="wip-icon">🔐</span>
-            <h3>Rice Football</h3>
-            <p class="mono">Hudl client, PFF client and franchise importer merged</p>
-          </article>
-        </div>
-        <p class="workbench-quote mono">"I only work in black. And sometimes very, very dark grey."</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 07 · DECK ═══ -->
-  <!-- ═══ 06 · TERMINAL ═══ -->
-  <section id="terminal" class="room r-term">
-    <div class="room-inner term-inner">
-      <header class="room-head">
-        <p class="kicker mono">06 · terminal</p>
-        <h2>Say hello.</h2>
-      </header>
-      <div class="term" id="term">
-        <div class="term-bar" id="term-bar">
-          <span class="term-lights" aria-hidden="true"><i class="tl-r"></i><i class="tl-y"></i><i class="tl-g"></i></span>
-          <span class="term-title mono">leo@portfolio</span>
-          <button class="term-clear mono" type="button" id="term-clear">Clear</button>
-        </div>
-        <div class="term-body" id="term-body">
-          <div class="term-out" id="term-out" role="log" aria-label="Portfolio conversation" aria-live="polite" aria-relevant="additions"></div>
-        </div>
-        <div class="term-questions" aria-label="Suggested questions">
-          <button type="button" data-question="What are you building?">What are you building?</button>
-          <button type="button" data-question="Why computer science?">Why computer science?</button>
-          <button type="button" data-question="What do you do outside of code?">Outside of code?</button>
-          <button type="button" data-question="How can I contact you?">Get in touch</button>
-        </div>
-        <form class="term-line" id="term-form">
-            <label class="term-prompt mono" for="term-in" aria-label="Your question">&gt;</label>
-            <input class="term-in mono" id="term-in" autocomplete="off" autocapitalize="off"
-                   spellcheck="false" maxlength="500" placeholder="Ask about me or a project..." aria-label="Ask about Leo">
-            <button class="term-send mono" type="submit">Send</button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 08 · CONTACT ═══ -->
-  <section id="contact" class="room r-stage">
-    <div class="lp-wall" aria-hidden="true">
-        <figure class="lp lp--paper" style="--x:1.4%;--y:-1.7%;--w:25.2vw;--r:-1.6deg;--i:0"><img src="photos/albums/folklore.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--duo" style="--x:8.5%;--y:-2.1%;--w:26.5vw;--r:-10.9deg;--i:1"><img src="photos/albums/abbey-road.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--halftone" style="--x:26.3%;--y:-1.6%;--w:24.8vw;--r:-6.0deg;--i:2"><img src="photos/albums/favourite-worst-nightmare.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp" style="--x:52.3%;--y:0.5%;--w:17.6vw;--r:-0.2deg;--i:3"><img src="photos/albums/blonde.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--paper" style="--x:72%;--y:-1%;--w:22.8vw;--r:-2.8deg;--i:4"><img src="photos/albums/am.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp" style="--x:66%;--y:-2%;--w:26.9vw;--r:3.3deg;--i:5"><img src="photos/albums/graduation.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--duo" style="--x:1.4%;--y:14.1%;--w:25.1vw;--r:0.5deg;--i:6"><img src="photos/albums/kids.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--tear" style="--x:18.8%;--y:11.4%;--w:16.7vw;--r:-3.2deg;--i:7"><img src="photos/albums/across-the-spiderverse.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--paper" style="--x:74.6%;--y:12.0%;--w:14.0vw;--r:-14.2deg;--i:8"><img src="photos/albums/dark-side-of-the-moon.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--halftone" style="--x:76%;--y:62.2%;--w:25.5vw;--r:9.0deg;--i:27"><img src="photos/albums/comedown-machine.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp" style="--x:5%;--y:33%;--w:27.0vw;--r:-6.0deg;--i:30"><img src="photos/albums/inside.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--duo" style="--x:7.1%;--y:36.6%;--w:33.6vw;--r:-14.0deg;--i:11"><img src="photos/albums/speak-now.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--paper" style="--x:71.4%;--y:35.8%;--w:29.4vw;--r:14.6deg;--i:12"><img src="photos/albums/la-la-land.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--duo" style="--x:77.7%;--y:39.5%;--w:23.1vw;--r:14.5deg;--i:13"><img src="photos/albums/hamilton.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--halftone" style="--x:0.6%;--y:56.1%;--w:29.9vw;--r:-11.4deg;--i:14"><img src="photos/albums/flower-boy.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp" style="--x:15.8%;--y:60.1%;--w:16.9vw;--r:-9.9deg;--i:15"><img src="photos/albums/mbdtf.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--paper" style="--x:77.1%;--y:15%;--w:24.0vw;--r:-8.0deg;--i:26"><img src="photos/albums/the-new-abnormal.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp" style="--x:78%;--y:60%;--w:22.1vw;--r:-17.0deg;--i:17"><img src="photos/albums/angles.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--duo" style="--x:27%;--y:5%;--w:25.0vw;--r:-9.0deg;--i:28"><img src="photos/albums/sonderlust.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--tear" style="--x:8%;--y:72.6%;--w:17.4vw;--r:11.0deg;--i:19"><img src="photos/albums/arcane.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--paper" style="--x:23%;--y:64.2%;--w:24.0vw;--r:7.5deg;--i:29"><img src="photos/albums/random-access-memories.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--halftone" style="--x:45.2%;--y:61.4%;--w:26.0vw;--r:-14.2deg;--i:21"><img src="photos/albums/doo-wops-and-hooligans.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp" style="--x:65.9%;--y:68.5%;--w:20.6vw;--r:-5.7deg;--i:22"><img src="photos/albums/worst-album-covers.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--duo" style="--x:81.8%;--y:72.6%;--w:17.5vw;--r:7.7deg;--i:23"><img src="photos/albums/plastic-beach.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--tear" style="--x:61%;--y:4%;--w:26.5vw;--r:-12.5deg;--i:24"><img src="photos/albums/like-all-before-you.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-        <figure class="lp lp--paper" style="--x:73%;--y:63%;--w:24.5vw;--r:10.5deg;--i:25"><img src="photos/albums/the-bends.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></figure>
-    </div>
-    <div class="room-inner contact-inner">
-      <header class="room-head">
-        <p class="kicker mono">07 · outro</p>
-        <h2>Contact me!!</h2>
-        <p class="blurb">Avid drummer, Rockschool grade 8. Rock, metal, and jazz.</p>
-      </header>
-
-      <div class="drumkit" role="group" aria-label="playable drum kit">
-        <button class="drum d-kick"  data-drum="kick"><i></i><span class="mono">K</span></button>
-        <button class="drum d-snare" data-drum="snare"><i></i><span class="mono">S</span></button>
-        <button class="drum d-hat"   data-drum="hat"><i></i><span class="mono">H</span></button>
-        <button class="drum d-crash" data-drum="crash"><i></i><span class="mono">C</span></button>
-      </div>
-
-
-      <div class="hotbar-wrap">
-        <p class="item-name mono" id="item-name">&nbsp;</p>
-        <div class="hotbar" role="group" aria-label="hobby inventory">
-          <button class="slot selected" data-item="Épée of Smiting">🤺</button>
-          <button class="slot" data-item="Drum Kit · Grade 8">🥁</button>
-          <button class="slot" data-item="Skis of Swift Descent">🎿</button>
-          <button class="slot" data-item="Pawn, promotes eventually">♟️</button>
-          <button class="slot" data-item="Globe of Guessing">🌏</button>
-          <button class="slot" data-item="Trusty Brick">🧱</button>
-          <button class="slot" data-item="Gold Medal ×27">🥇</button>
-          <button class="slot" data-item="Watercolor Set">🎨</button>
-          <button class="slot" data-item="Debugger Pickaxe">⛏️</button>
-        </div>
-        <p class="kbd-row mono"><kbd>1</kbd>-<kbd>9</kbd> · <kbd>k</kbd><kbd>s</kbd><kbd>h</kbd><kbd>c</kbd></p>
-      </div>
-
-      <div class="contact-actions">
-        <a class="btn btn-solid btn-big" href="mailto:zhouleo2007@gmail.com">📧 zhouleo2007@gmail.com</a>
-        <div class="contact-links">
-          <a class="btn btn-stage" href="https://linkedin.com/in/leozhou8" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="btn btn-stage" href="https://github.com/leozh0u" target="_blank" rel="noopener">GitHub ↗</a>
-          <a class="btn btn-stage" href="LeoZhou_resume.pdf" download>Résumé ↓</a>
-        </div>
-      </div>
-
-      <footer class="footer mono">
-        <p>Leo Zhou · built from scratch, no template</p>
-        <p class="footer-fine">fan content. game &amp; LEGO imagery belongs to its owners. not affiliated.</p>
-        <p class="footer-quote">"prêts? allez."</p>
-      </footer>
-    </div>
-  </section>
-
-  </div>
-  </main>
-
-  <button class="edge edge-l" id="edge-l" aria-label="previous">‹</button>
-  <button class="edge edge-r" id="edge-r" aria-label="next">›</button>
-  <div class="dots" id="dots" aria-hidden="true"></div>
-
-  <script src="script.js?v=20261225"></script>
+<script>
+// no WebGL, or the world fails to start: the list is the page
+{const flat=()=>{if(!document.body.classList.contains('ready'))document.body.classList.add('flat')};let g=null;try{g=document.createElement('canvas').getContext('webgl2')}catch{}
+if(g){g.getExtension('WEBGL_lose_context')?.loseContext();const s=document.createElement('script');s.type='module';s.src='./trip/stage.js';s.onerror=flat;addEventListener('error',flat);addEventListener('unhandledrejection',flat);document.body.append(s)}else flat()}
+</script>
 </body>
 </html>
